@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Engineering · Class of 2027 · Taif University</title>
+<meta name="description" content="Official showcase of the Computer Engineering Class of 2027 — eleven women engineers at Taif University working across AI, embedded systems, IoT, robotics, and software development.">
+<meta name="theme-color" content="#0a0d14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0d14;
+    --bg-2: #0d111a;
+    --surface: #12161f;
+    --surface-2: #171c28;
+    --border: rgba(230,235,250,0.09);
+    --border-strong: rgba(230,235,250,0.16);
+    --text: #eef1f7;
+    --text-muted: #99a1b7;
+    --text-faint: #6b7488;
+    --blue: #6f8dff;
+    --blue-soft: #8ab4ff;
+    --copper: #d3a373;
+    --copper-soft: #e6c39a;
+    --glow: rgba(111,141,255,0.35);
+    --radius: 18px;
+    --radius-sm: 12px;
+    --maxw: 1220px;
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family:'Space Grotesk', system-ui, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.serif{ font-family:'Fraunces', Georgia, serif; font-weight:600; letter-spacing:-0.01em; }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  ul{ list-style:none; }
+  button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+
+  ::selection{ background: var(--blue); color:#050608; }
+
+  :focus-visible{ outline:2px solid var(--blue-soft); outline-offset:3px; border-radius:4px; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 clamp(20px,4vw,48px); }
+
+  .eyebrow{
+    font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase;
+    color: var(--copper-soft); font-weight:600; display:flex; align-items:center; gap:10px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{ content:""; width:26px; height:1px; background: var(--copper-soft); display:inline-block; }
+
+  section{ position:relative; padding: clamp(72px,10vw,128px) 0; }
+  .section-head{ max-width:640px; margin-bottom: clamp(40px,6vw,64px); }
+  .section-head h2{ font-size: clamp(2rem, 4vw, 2.9rem); margin-bottom:16px; }
+  .section-head p{ color:var(--text-muted); font-size:1.02rem; max-width:560px; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{ opacity:0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.is-visible{ opacity:1; transform:none; }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding: 18px 0;
+    transition: background .4s var(--ease), padding .4s var(--ease), border-color .4s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background: rgba(10,13,20,0.78);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-bottom:1px solid var(--border);
+    padding: 12px 0;
+  }
+  nav{ display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:12px; font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; }
+  .brand-mark{
+    width:34px; height:34px; border-radius:9px;
+    background: linear-gradient(135deg, var(--blue), var(--copper));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.85rem; color:#0a0d14;
+    flex-shrink:0;
+  }
+  .brand small{ display:block; font-family:'Space Grotesk',sans-serif; font-weight:500; font-size:0.65rem; color:var(--text-faint); letter-spacing:0.06em; text-transform:uppercase; margin-top:1px;}
+
+  .nav-links{ display:flex; align-items:center; gap:clamp(18px,2.4vw,34px); font-size:0.92rem; }
+  .nav-links a{ color:var(--text-muted); position:relative; padding:4px 0; transition:color .25s; }
+  .nav-links a::after{ content:""; position:absolute; left:0; bottom:-2px; width:0; height:1px; background:var(--blue-soft); transition:width .3s var(--ease); }
+  .nav-links a:hover, .nav-links a.active{ color:var(--text); }
+  .nav-links a:hover::after, .nav-links a.active::after{ width:100%; }
+
+  .nav-cta{
+    border:1px solid var(--border-strong); padding:9px 20px; border-radius:100px; font-size:0.85rem;
+    transition: all .3s var(--ease); background:rgba(255,255,255,0.02);
+  }
+  .nav-cta:hover{ border-color:var(--blue-soft); box-shadow:0 0 0 1px var(--blue-soft), 0 0 24px -6px var(--glow); }
+
+  .menu-btn{ display:none; width:38px; height:38px; position:relative; }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after{
+    content:""; position:absolute; left:9px; right:9px; height:2px; background:var(--text); transition:.3s;
+  }
+  .menu-btn span{ top:18px; }
+  .menu-btn span::before{ top:-7px; }
+  .menu-btn span::after{ top:7px; }
+  .menu-btn.open span{ background:transparent; }
+  .menu-btn.open span::before{ transform: rotate(45deg); top:0; }
+  .menu-btn.open span::after{ transform: rotate(-45deg); top:0; }
+
+  .mobile-panel{
+    display:none; position:fixed; inset:0 0 auto 0; top:64px; z-index:99;
+    background: rgba(10,13,20,0.98); backdrop-filter: blur(20px);
+    border-bottom:1px solid var(--border);
+    padding: 28px clamp(20px,4vw,48px) 36px;
+    transform: translateY(-12px); opacity:0; pointer-events:none;
+    transition: all .35s var(--ease);
+  }
+  .mobile-panel.open{ transform:none; opacity:1; pointer-events:auto; }
+  .mobile-panel a{ display:block; padding:14px 0; font-size:1.1rem; border-bottom:1px solid var(--border); color:var(--text-muted); }
+
+  @media (max-width: 860px){
+    .nav-links{ display:none; }
+    .menu-btn{ display:block; }
+    .mobile-panel{ display:block; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh; display:flex; align-items:center; position:relative;
+    padding-top:110px; padding-bottom:60px;
+    background:
+      radial-gradient(ellipse 900px 500px at 82% 8%, rgba(111,141,255,0.14), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 8% 92%, rgba(211,163,115,0.10), transparent 60%),
+      var(--bg);
+    overflow:hidden;
+  }
+  .hero-grid{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 70% at 60% 30%, black 10%, transparent 75%);
+  }
+  .circuit-svg{ position:absolute; top:0; right:-6%; width:min(66vw,900px); height:auto; opacity:0.85; z-index:0; }
+  .circuit-svg .trace{
+    fill:none; stroke:url(#traceGrad); stroke-width:1.4; stroke-linecap:round;
+    stroke-dasharray: 900; stroke-dashoffset:900;
+    animation: draw 2.6s var(--ease) forwards;
+  }
+  .circuit-svg .node{ fill:#0a0d14; stroke:var(--blue-soft); stroke-width:2; opacity:0; animation: nodeIn .5s var(--ease) forwards; }
+  .circuit-svg .node-core{ fill:var(--blue-soft); animation: pulseNode 3.2s ease-in-out infinite; }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @keyframes nodeIn{ to{ opacity:1; } }
+  @keyframes pulseNode{ 0%,100%{ opacity:0.55; r:3; } 50%{ opacity:1; r:4.4; } }
+
+  .hero-inner{ position:relative; z-index:2; max-width:760px; }
+  .hero .eyebrow{ color:var(--blue-soft); }
+  .hero .eyebrow::before{ background:var(--blue-soft); }
+  .hero h1{
+    font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height:1.06; margin-bottom:22px;
+  }
+  .hero h1 em{ font-style:italic; color:var(--copper-soft); }
+  .hero .subtitle{
+    font-family:'Space Grotesk',sans-serif; font-size:1.05rem; color:var(--text-muted);
+    letter-spacing:0.03em; margin-bottom:26px; display:flex; align-items:center; gap:10px;
+  }
+  .hero .subtitle::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--copper-soft); box-shadow:0 0 12px var(--copper-soft); }
+  .hero p.lede{ color:var(--text-muted); font-size:1.08rem; max-width:560px; margin-bottom:38px; }
+
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:14px 28px; border-radius:100px;
+    font-size:0.94rem; font-weight:600; transition: all .32s var(--ease);
+  }
+  .btn-primary{ background: linear-gradient(135deg, var(--blue), #5872e0); color:#080a10; box-shadow: 0 8px 30px -8px var(--glow); }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 14px 36px -8px var(--glow); }
+  .btn-ghost{ border:1px solid var(--border-strong); color:var(--text); }
+  .btn-ghost:hover{ border-color: var(--copper-soft); background: rgba(211,163,115,0.06); }
+
+  .scroll-cue{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%); z-index:2;
+    display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--text-faint); font-size:0.72rem;
+    letter-spacing:0.14em; text-transform:uppercase;
+  }
+  .scroll-cue .line{ width:1px; height:34px; background:linear-gradient(var(--text-faint), transparent); animation: cue 2s ease-in-out infinite; }
+  @keyframes cue{ 0%{ transform:scaleY(0); transform-origin:top;} 50%{ transform:scaleY(1); transform-origin:top;} 51%{transform-origin:bottom;} 100%{ transform:scaleY(0); transform-origin:bottom;} }
+
+  /* ---------- Stats strip ---------- */
+  .stats{
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    background: var(--bg-2);
+  }
+  .stats-grid{
+    display:grid; grid-template-columns: repeat(5,1fr);
+    padding: 44px 0;
+  }
+  .stat{ text-align:center; padding:0 12px; position:relative; }
+  .stat:not(:last-child)::after{ content:""; position:absolute; right:0; top:10%; height:80%; width:1px; background:var(--border); }
+  .stat .num{ font-family:'Fraunces',serif; font-size:clamp(1.7rem,3vw,2.5rem); font-weight:600; color:var(--text); }
+  .stat .num span{ color:var(--copper-soft); }
+  .stat .label{ font-size:0.78rem; color:var(--text-muted); margin-top:6px; letter-spacing:0.02em; }
+
+  @media (max-width: 860px){
+    .stats-grid{ grid-template-columns: repeat(2, 1fr); row-gap:28px; }
+    .stat:nth-child(2n)::after{ display:none; }
+    .stat:nth-child(-n+4)::after{ display:block; }
+  }
+
+  /* ---------- About ---------- */
+  .about-body{ display:grid; grid-template-columns: 1.05fr 0.95fr; gap:clamp(40px,6vw,80px); align-items:start; }
+  .about-body p{ color:var(--text-muted); font-size:1.05rem; margin-bottom:18px; max-width:520px; }
+  .interest-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+  .interest-card{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-sm);
+    padding:20px; transition: all .35s var(--ease);
+  }
+  .interest-card:hover{ border-color:var(--border-strong); transform:translateY(-4px); background:var(--surface-2); }
+  .interest-card .icon{ font-family:'Fraunces',serif; font-size:1.3rem; color:var(--blue-soft); margin-bottom:10px; display:block; }
+  .interest-card h4{ font-size:0.98rem; font-weight:600; margin-bottom:6px; font-family:'Space Grotesk',sans-serif; }
+  .interest-card p{ font-size:0.86rem; color:var(--text-faint); margin:0; }
+
+  @media (max-width: 900px){
+    .about-body{ grid-template-columns:1fr; }
+  }
+  @media (max-width: 520px){
+    .interest-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-section{ background: var(--bg-2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .skill-groups{ display:grid; grid-template-columns: repeat(4,1fr); gap:28px; }
+  .skill-group h4{
+    font-size:0.75rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--copper-soft);
+    margin-bottom:16px; font-family:'Space Grotesk',sans-serif; font-weight:600;
+  }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    padding:8px 14px; border-radius:100px; font-size:0.83rem; color:var(--text-muted);
+    border:1px solid var(--border); background:rgba(255,255,255,0.02);
+    transition: all .3s var(--ease);
+  }
+  .chip:hover{ color:var(--text); border-color:var(--blue-soft); background:rgba(111,141,255,0.08); transform:translateY(-2px); }
+
+  @media (max-width: 900px){ .skill-groups{ grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 520px){ .skill-groups{ grid-template-columns: 1fr; } }
+
+  /* ---------- Team ---------- */
+  .team-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap:26px; align-items:start;
+  }
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border:1px solid var(--border); border-radius: var(--radius);
+    padding:30px 26px; position:relative; overflow:hidden;
+    transition: transform .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease);
+    backdrop-filter: blur(6px);
+  }
+  .card::before{
+    content:""; position:absolute; inset:0; opacity:0; border-radius:inherit; padding:1px;
+    background: linear-gradient(135deg, var(--blue-soft), transparent 40%, var(--copper-soft));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    transition: opacity .4s;
+  }
+  .card:hover{ transform: translateY(-6px); box-shadow: 0 24px 48px -20px rgba(0,0,0,0.55); }
+  .card:hover::before{ opacity:1; }
+
+  .card-top{ display:flex; align-items:center; gap:16px; margin-bottom:18px; }
+  .avatar{
+    width:64px; height:64px; border-radius:16px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600; font-size:1.3rem; color:#0a0d14;
+    position:relative;
+  }
+  .avatar::after{
+    content:""; position:absolute; inset:-4px; border-radius:20px; border:1px solid var(--border-strong);
+  }
+  .card h3{ font-size:1.15rem; margin-bottom:3px; }
+  .card .role{ font-size:0.78rem; color:var(--text-faint); letter-spacing:0.03em; }
+
+  .card p.bio{ color:var(--text-muted); font-size:0.9rem; line-height:1.65; margin-bottom:20px; }
+
+  .socials{ display:flex; gap:10px; }
+  .social-btn{
+    width:36px; height:36px; border-radius:10px; border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; color:var(--text-muted);
+    transition: all .3s var(--ease);
+  }
+  .social-btn:hover{ color:#0a0d14; background:var(--blue-soft); border-color:var(--blue-soft); transform:translateY(-3px); }
+  .social-btn svg{ width:16px; height:16px; fill:currentColor; }
+
+  @media (max-width: 1000px){ .team-grid{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px){ .team-grid{ grid-template-columns: 1fr; } }
+
+  /* ---------- Timeline ---------- */
+  .timeline-section{ background: var(--bg-2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .timeline{ position:relative; padding-left:36px; }
+  .timeline::before{ content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background: linear-gradient(var(--blue-soft), var(--copper-soft)); opacity:0.4; }
+  .tl-item{ position:relative; padding-bottom:44px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:""; position:absolute; left:-36px; top:4px; width:13px; height:13px; border-radius:50%;
+    background:var(--bg-2); border:2px solid var(--blue-soft); box-shadow: 0 0 0 4px var(--bg-2);
+  }
+  .tl-year{ font-family:'Fraunces',serif; font-size:1.5rem; color:var(--copper-soft); margin-bottom:6px; }
+  .tl-item h4{ font-size:1.05rem; margin-bottom:8px; font-family:'Space Grotesk',sans-serif; font-weight:600; }
+  .tl-item p{ color:var(--text-muted); font-size:0.95rem; max-width:520px; }
+
+  /* ---------- Contact ---------- */
+  .contact-box{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius);
+    padding: clamp(36px,6vw,64px); display:grid; grid-template-columns: 1.2fr 0.8fr; gap:40px; align-items:center;
+    position:relative; overflow:hidden;
+  }
+  .contact-box::after{
+    content:""; position:absolute; width:340px; height:340px; border-radius:50%;
+    background: radial-gradient(circle, rgba(111,141,255,0.16), transparent 70%);
+    top:-140px; right:-100px; pointer-events:none;
+  }
+  .contact-box h2{ font-size: clamp(1.8rem,3.4vw,2.4rem); margin-bottom:14px; }
+  .contact-box p{ color:var(--text-muted); max-width:460px; }
+  .contact-actions{ display:flex; flex-direction:column; gap:14px; }
+
+  @media (max-width:800px){ .contact-box{ grid-template-columns:1fr; } }
+
+  /* ---------- Footer ---------- */
+  footer{ padding: 48px 0 32px; border-top:1px solid var(--border); }
+  .footer-top{ display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px; margin-bottom:36px; }
+  .footer-links{ display:flex; gap:28px; flex-wrap:wrap; font-size:0.9rem; }
+  .footer-links a{ color:var(--text-muted); transition:color .25s; }
+  .footer-links a:hover{ color:var(--text); }
+  .footer-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.8rem; color:var(--text-faint); }
+
+  /* ---------- Scroll to top ---------- */
+  .to-top{
+    position:fixed; bottom:28px; right:28px; z-index:80;
+    width:48px; height:48px; border-radius:50%; background: var(--surface-2); border:1px solid var(--border-strong);
+    display:flex; align-items:center; justify-content:center; color:var(--text);
+    opacity:0; visibility:hidden; transform:translateY(12px);
+    transition: all .35s var(--ease);
+    box-shadow: 0 12px 30px -10px rgba(0,0,0,0.6);
+  }
+  .to-top.show{ opacity:1; visibility:visible; transform:none; }
+  .to-top:hover{ background:var(--blue-soft); color:#0a0d14; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="brand">
+        <span class="brand-mark">27</span>
+        <span>CE 2027<small>Taif University</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#team">Team</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+    </nav>
+  </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#team">Team</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <svg class="circuit-svg" viewBox="0 0 620 620" aria-hidden="true">
+      <defs>
+        <linearGradient id="traceGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6f8dff"/>
+          <stop offset="100%" stop-color="#d3a373"/>
+        </linearGradient>
+      </defs>
+      <path class="trace" d="M40,540 L140,540 L140,420 L260,420" style="animation-delay:.05s"/>
+      <path class="trace" d="M260,420 L260,300 L380,300" style="animation-delay:.2s"/>
+      <path class="trace" d="M380,300 L500,300 L500,180" style="animation-delay:.35s"/>
+      <path class="trace" d="M500,180 L500,70 L400,70" style="animation-delay:.5s"/>
+      <path class="trace" d="M260,420 L360,420 L360,520 L480,520" style="animation-delay:.4s"/>
+      <path class="trace" d="M380,300 L380,180 L280,180 L280,90" style="animation-delay:.55s"/>
+      <path class="trace" d="M140,420 L60,420 L60,300 L160,300" style="animation-delay:.3s"/>
+      <path class="trace" d="M160,300 L160,180" style="animation-delay:.65s"/>
+      <path class="trace" d="M500,180 L580,180" style="animation-delay:.6s"/>
+      <g>
+        <circle class="node" cx="40" cy="540" r="5" style="animation-delay:.1s"/>
+        <circle class="node" cx="140" cy="420" r="5" style="animation-delay:.25s"/>
+        <circle class="node node-core" cx="260" cy="420" r="4" style="animation-delay:.4s"/>
+        <circle class="node" cx="380" cy="300" r="5" style="animation-delay:.55s"/>
+        <circle class="node" cx="500" cy="180" r="5" style="animation-delay:.7s"/>
+        <circle class="node" cx="400" cy="70" r="5" style="animation-delay:.85s"/>
+        <circle class="node node-core" cx="480" cy="520" r="4" style="animation-delay:.6s"/>
+        <circle class="node" cx="280" cy="90" r="5" style="animation-delay:.75s"/>
+        <circle class="node" cx="160" cy="300" r="5" style="animation-delay:.45s"/>
+        <circle class="node node-core" cx="160" cy="180" r="4" style="animation-delay:.9s"/>
+        <circle class="node" cx="580" cy="180" r="5" style="animation-delay:.95s"/>
+      </g>
+    </svg>
+
+    <div class="wrap hero-inner">
+      <p class="eyebrow">College of Engineering</p>
+      <h1>Computer Engineering<br><em>Class of 2027</em></h1>
+      <p class="subtitle">Taif University</p>
+      <p class="lede">Eleven engineers-in-the-making, bound by curiosity and code. We're a team of women building our future in artificial intelligence, embedded systems, and the technologies not yet named — one project, one line of code at a time.</p>
+      <div class="hero-ctas">
+        <a href="#team" class="btn btn-primary">Meet the team</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat reveal"><div class="num"><span>11</span></div><div class="label">Team members</div></div>
+      <div class="stat reveal"><div class="num"><span>20+</span></div><div class="label">Certifications earned</div></div>
+      <div class="stat reveal"><div class="num"><span>5+</span></div><div class="label">Hackathon finals</div></div>
+      <div class="stat reveal"><div class="num"><span>300+</span></div><div class="label">Volunteer hours</div></div>
+      <div class="stat reveal"><div class="num"><span>7</span></div><div class="label">Specializations</div></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Who we are</p>
+        <h2>Eleven minds, one circuit</h2>
+        <p>Different specialties, one shared architecture.</p>
+      </div>
+      <div class="about-body">
+        <div class="reveal">
+          <p>We are a team of eleven Computer Engineering students at Taif University, brought together by a shared discipline and a shared ambition: to design systems that think, sense, and connect.</p>
+          <p>Our work spans artificial intelligence and data analytics to embedded systems, IoT, and robotics — each of us contributing a different specialty to a common goal. We are future engineers, innovators, and technology leaders, still learning, still building, and already shipping real projects.</p>
+        </div>
+        <div class="interest-grid reveal">
+          <div class="interest-card"><span class="icon">Ai</span><h4>Artificial Intelligence</h4><p>Models, agents, and intelligent decision-making.</p></div>
+          <div class="interest-card"><span class="icon">01</span><h4>Data Analytics</h4><p>Turning raw data into informed decisions.</p></div>
+          <div class="interest-card"><span class="icon">◧</span><h4>Embedded Systems</h4><p>Hardware and firmware working in lockstep.</p></div>
+          <div class="interest-card"><span class="icon">◎</span><h4>Internet of Things</h4><p>Connected devices, sensing the real world.</p></div>
+          <div class="interest-card"><span class="icon">◇</span><h4>Robotics</h4><p>Autonomous systems that act on their own.</p></div>
+          <div class="interest-card"><span class="icon">&lt;/&gt;</span><h4>Software Development</h4><p>Clean systems, built to last and to scale.</p></div>
+          <div class="interest-card" style="grid-column:1 / -1;"><span class="icon">✦</span><h4>Emerging Technologies</h4><p>Staying curious about what comes next.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="skills-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Toolkit</p>
+        <h2>Built on real tools</h2>
+        <p>The languages, platforms, and disciplines behind our work.</p>
+      </div>
+      <div class="skill-groups reveal">
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <div class="chip-row">
+            <span class="chip">Python</span><span class="chip">C++</span><span class="chip">MATLAB</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Hardware &amp; Platforms</h4>
+          <div class="chip-row">
+            <span class="chip">Arduino</span><span class="chip">ESP32</span><span class="chip">IoT Sensors</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Web &amp; Data</h4>
+          <div class="chip-row">
+            <span class="chip">Django</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Git / GitHub</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Disciplines</h4>
+          <div class="chip-row">
+            <span class="chip">Computer Vision</span><span class="chip">NLP</span><span class="chip">AI Agents</span><span class="chip">Networks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">The team</p>
+        <h2>11 engineers, Class of 2027</h2>
+        <p>Every specialty represented, every member shipping real work.</p>
+      </div>
+
+      <div class="team-grid" id="teamGrid"></div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="journey" class="timeline-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Our journey</p>
+        <h2>The road to 2027</h2>
+        <p>From first-year fundamentals to a graduating class of engineers.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-year">Year 1</div>
+          <h4>Foundations</h4>
+          <p>Mathematics, physics, and the first lines of code — the groundwork every system is built on.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-year">Year 2</div>
+          <h4>Core engineering</h4>
+          <p>Circuits, data structures, and structured programming start to take shape as real skills.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-year">Year 3</div>
+          <h4>Specialization</h4>
+          <p>AI, embedded systems, and IoT become individual focus areas, each of us finding our lane.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-year">Year 4</div>
+          <h4>Research &amp; real projects</h4>
+          <p>Hackathons, internships, industry training, and capstone work move us from theory to practice.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-year">2027</div>
+          <h4>Graduation</h4>
+          <p>Computer Engineers, Class of 2027 — ready to build what comes next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <div>
+          <p class="eyebrow">Get in touch</p>
+          <h2>Let's build something</h2>
+          <p>Interested in our work, our research, or a collaboration? Connect with any of us directly through the profiles above, or reach the team through Taif University's College of Engineering.</p>
+        </div>
+        <div class="contact-actions">
+          <a href="#team" class="btn btn-primary" style="justify-content:center;">View team profiles</a>
+          <a href="#top" class="btn btn-ghost" style="justify-content:center;">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="#top" class="brand">
+        <span class="brand-mark">27</span>
+        <span>CE 2027<small>Taif University</small></span>
+      </a>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#team">Team</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Computer Engineering, Class of 2027 — Taif University.</span>
+      <span>Designed &amp; built by the team.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Scroll to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  // ---------- Data ----------
+  const members = [
+    {
+      name:"Ghaida Althomali",
+      role:"AI · Computer Vision · Telecommunications",
+      bio:"Senior Computer Engineering student at Taif University with a GPA of 3.9+. Experienced in AI, data analytics, and web development through internships and hands-on projects. Passionate about Artificial Intelligence, Computer Vision, Telecommunications, and emerging technologies, with strong problem-solving and teamwork skills.",
+      links:{ linkedin:"https://www.linkedin.com/in/eng-ghaidaahassan", github:"https://github.com/ENG-ghaidaa" }
+    },
+    {
+      name:"Danah Alotaibi",
+      role:"AI · Systems Development · Hardware",
+      bio:"Computer Engineering student with a 3.75 GPA, 20+ professional certifications, and finalist experience in 5+ hackathons. Currently training at KAUST, King Fahd Air Base, and Smart Methods through two on-site programs and one online program. President of Athar Tech Club, selected based on faculty nomination. Skilled in AI, Python, C++, Arduino, hardware integration, and system development.",
+      links:{ linkedin:"https://www.linkedin.com/in/danah-f-alotaibi", x:"https://x.com/danah1alotaibi?s=11", github:"https://github.com/danah1alotaibi" }
+    },
+    {
+      name:"Hind Alkhalidi",
+      role:"IoT · Embedded Systems",
+      bio:"Computer Engineering student at Taif University with a 3.77/4.00 GPA, passionate about building innovative solutions through Internet of Things (IoT) and Embedded Systems. I enjoy turning ideas into practical applications and continuously expanding my knowledge through hands-on projects and emerging technologies. Eager to contribute to impactful engineering projects while developing my technical, problem-solving, and teamwork skills.",
+      links:{ linkedin:"https://www.linkedin.com/in/hind-alkhalidi-812778300?utm_source=share_via&utm_content=profile&utm_medium=member_ios", github:"https://github.com/engHind" }
+    },
+    {
+      name:"Emtenan A. Asiri",
+      role:"Robotics · Embedded AI · Autonomous Systems",
+      bio:"Computer Engineering student focused on Intelligent Robotics, Embedded AI Systems, and Autonomous Systems.",
+      links:{ linkedin:"https://www.linkedin.com/in/emtenan-asiri-a255172a6", github:"https://github.com/emtenan753-cpu" }
+    },
+    {
+      name:"Taghreed Ahmed Alshehri",
+      role:"Embedded Systems · AI · Media Production",
+      bio:"Computer Engineering student at Taif University with a focus on embedded systems and AI. Experienced in technical event organization, leadership, and media production (content creation & editing). Passionate about teamwork, continuous learning, and impactful tech initiatives.",
+      links:{ linkedin:"https://www.linkedin.com/in/talshehri?utm_source=share_via&utm_content=profile&utm_medium=member_ios", x:"https://x.com/uevn_?s=21" }
+    },
+    {
+      name:"Shahad Alshehri",
+      role:"Data Engineering · Databases · Analytics",
+      bio:"Computer Engineering student passionate about the field of data, including Data Engineering, Database Management, and Data Analytics. Interested in building data-driven solutions that support informed decision-making. Experienced with Django, PostgreSQL, Docker, and Git/GitHub through hands-on projects. Recognized for strong organizational skills, teamwork, problem-solving, and a commitment to continuous learning and professional growth.",
+      links:{ linkedin:"https://www.linkedin.com/in/shahad-m-alshehri-a4782a273?utm_source=share_via&utm_content=profile&utm_medium=member_ios", github:"https://github.com/shjg77" }
+    },
+    {
+      name:"Layan Alghamdi",
+      role:"AI · NLP · Computer Vision",
+      bio:"Computer Engineering student passionate about Artificial Intelligence and building intelligent systems that solve real world problems. My interests include NLP, Computer Vision, AI Agents, and Embedded Systems. I enjoy designing AI solutions, exploring modern AI architectures, and continuously expanding my skills through hands-on projects and real world applications.",
+      links:{ linkedin:"https://www.linkedin.com/in/layan-m-alghamdi-09b666330?utm_source=share_via&utm_content=profile&utm_medium=member_ios", x:"https://x.com/llaymohd?s=21&t=-DqL4cPW6op4Pf6-iuZw8g" }
+    },
+    {
+      name:"Jood Mohammed",
+      role:"Software Development · Teamwork",
+      bio:"I am passionate about continuous learning and constantly developing my skills. I believe that teamwork and the exchange of ideas are the foundation of every successful project. I take responsibility for my tasks, stay committed to meeting deadlines, and enjoy learning new technologies while embracing challenges that help me grow both personally and professionally. I strive to be an active and supportive team member, contributing my ideas and efforts to achieve the best possible outcomes and deliver a project we can all be proud of.",
+      links:{ linkedin:"https://www.linkedin.com/in/jood-mohammed-758051334?utm_source=share_via&utm_content=profile&utm_medium=member_ios", github:"https://github.com/Jood143" }
+    },
+    {
+      name:"Rimas Albogami",
+      role:"AI · Data Analytics · Embedded Systems",
+      bio:"Computer Engineering student passionate about Artificial Intelligence, Data Analytics, and Embedded Systems. Holder of the INE Data Analytics Certification with training experience across research, academic, government, and industry organizations. Committed to continuous growth by developing a new project every week and transforming innovative ideas into practical engineering solutions.",
+      links:{ linkedin:"https://www.linkedin.com/in/rimas-albogami-79b92a307?utm_source=share_via&utm_content=profile&utm_medium=member_ios", x:"https://x.com/iwxr19?s=11", github:"https://github.com/Rimasalbugami?tab=repositories" }
+    },
+    {
+      name:"Dhay Alotaibi",
+      role:"Hardware Design · Embedded Systems · IoT",
+      bio:"Senior Computer Engineering student at Taif University. interested in hardware design, embedded systems, and IoT. I have completed +4 hardware and IoT projects and contributed +300 volunteer hours. For more, you can find my work and updates here.",
+      links:{ linkedin:"https://www.linkedin.com/in/dhay-a-alotaibi?utm_source=share_via&utm_content=profile&utm_medium=member_ios", github:"https://github.com/Dhay-Alotaibi", x:"https://x.com/eng_dhay?s=21&t=OM7XFW1WNFR_49NWfzOPDw" }
+    },
+    {
+      name:"Tala Alotaibi",
+      role:"AI · Networks · Embedded Systems · IoT",
+      bio:"Computer Engineering student at Taif University with a GPA of 3.85+ and a solid technical foundation in Artificial Intelligence, Computer Networks, Embedded Systems, and IoT. Experienced in developing technical projects using Python, C++, MATLAB, and ESP32. Focused on building innovative solutions to real-world challenges through continuous learning and hands-on experience.",
+      links:{ linkedin:"https://linkedin.com/in/talaalotaibi", x:"https://x.com/_1talaa?s=11", github:"https://github.com/Eng-Talaa" }
+    }
+  ];
+
+  const gradients = [
+    ["#6f8dff","#8ab4ff"], ["#d3a373","#e6c39a"], ["#8ab4ff","#d3a373"],
+    ["#7a8fe0","#6f8dff"], ["#e6c39a","#d3a373"], ["#6f8dff","#a5b8ff"],
+    ["#c99a6b","#d3a373"], ["#8ab4ff","#6f8dff"], ["#d3a373","#f0d3ac"],
+    ["#6f8dff","#c2cfff"], ["#e0b585","#6f8dff"]
+  ];
+
+  const icons = {
+    linkedin: '<svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.5h4.5V23H.24V8.5zM8.5 8.5h4.3v1.98h.06c.6-1.13 2.06-2.32 4.24-2.32 4.53 0 5.37 2.98 5.37 6.86V23h-4.5v-6.98c0-1.66-.03-3.8-2.32-3.8-2.32 0-2.68 1.81-2.68 3.68V23H8.5V8.5z"/></svg>',
+    x: '<svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.9l-5.4-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.9 6.3L18.9 2Zm-1.2 18h1.9L6.4 4H4.4l13.3 16Z"/></svg>',
+    github: '<svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.57.1.79-.25.79-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.44-2.7 5.42-5.27 5.7.41.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .3.21.66.8.55A10.99 10.99 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>'
+  };
+
+  const grid = document.getElementById('teamGrid');
+  members.forEach((m, i) => {
+    const initials = m.name.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+    const [c1, c2] = gradients[i % gradients.length];
+    const card = document.createElement('article');
+    card.className = 'card reveal';
+
+    let socialsHtml = '';
+    if(m.links.linkedin) socialsHtml += `<a class="social-btn" href="${m.links.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="${m.name} on LinkedIn">${icons.linkedin}</a>`;
+    if(m.links.x) socialsHtml += `<a class="social-btn" href="${m.links.x}" target="_blank" rel="noopener noreferrer" aria-label="${m.name} on X">${icons.x}</a>`;
+    if(m.links.github) socialsHtml += `<a class="social-btn" href="${m.links.github}" target="_blank" rel="noopener noreferrer" aria-label="${m.name} on GitHub">${icons.github}</a>`;
+
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="avatar" style="background:linear-gradient(135deg, ${c1}, ${c2});">${initials}</div>
+        <div>
+          <h3>${m.name}</h3>
+          <div class="role">${m.role}</div>
+        </div>
+      </div>
+      <p class="bio">${m.bio}</p>
+      <div class="socials">${socialsHtml}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // ---------- Header scroll state ----------
+  const header = document.getElementById('siteHeader');
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 40);
+    toTop.classList.toggle('show', y > 600);
+  }, { passive:true });
+
+  toTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+  // ---------- Mobile menu ----------
+  const menuBtn = document.getElementById('menuBtn');
+  const mobilePanel = document.getElementById('mobilePanel');
+  menuBtn.addEventListener('click', () => {
+    const open = mobilePanel.classList.toggle('open');
+    menuBtn.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  mobilePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobilePanel.classList.remove('open');
+    menuBtn.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // ---------- Active nav link ----------
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => navObserver.observe(s));
+
+  // ---------- Reveal on scroll ----------
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+})();
+</script>
+</body>
+</html>
